@@ -1,0 +1,1 @@
+# Versions figées (exemple : langgraph==0.x.y). Mettre à jour avec : pip freeze > requirements.txt

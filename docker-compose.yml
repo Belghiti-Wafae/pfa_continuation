@@ -1,0 +1,21 @@
+# Squelette à adapter. Objectif : tout le système démarre avec `docker compose up --build`.
+services:
+  app:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./eval:/app/eval
+    depends_on:
+      - ollama
+
+  # Optionnel : modèle local. Supprimer ce service si vous utilisez une API gratuite.
+  ollama:
+    image: ollama/ollama:latest   # figer la version utilisée, par exemple ollama/ollama:0.x.y
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  ollama:

@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Données et modèles volumineux (documenter l'origine dans data/README.md)
+data/raw/
+data/large/
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Sorties brutes d'évaluation (garder eval/runs_log.csv)
+eval/runs/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
