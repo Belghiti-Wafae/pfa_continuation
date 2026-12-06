@@ -1,21 +1,33 @@
-# Squelette à adapter. Objectif : tout le système démarre avec `docker compose up --build`.
+
 services:
   app:
     build: .
-    env_file: .env
+    env_file:
+      - .env
     volumes:
       - ./data:/app/data
       - ./eval:/app/eval
     depends_on:
+      - neo4j
       - ollama
 
-  # Optionnel : modèle local. Supprimer ce service si vous utilisez une API gratuite.
-  ollama:
-    image: ollama/ollama:latest   # figer la version utilisée, par exemple ollama/ollama:0.x.y
+  neo4j:
+    image: neo4j:5.26.0-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?définir NEO4J_PASSWORD}
     volumes:
-      - ollama:/root/.ollama
+      - neo4j_data:/data
+
+  ollama:
+    image: ollama/ollama:0.5.7
     ports:
       - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
 
 volumes:
-  ollama:
+  neo4j_data:
+  ollama_data:
