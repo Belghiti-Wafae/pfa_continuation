@@ -1,0 +1,2 @@
+[{"id":"Q01","question":"Combien d'actifs y a-t-il dans le parc ?","reference_cypher":"MATCH (a:Asset) RETURN count(a)"},
+ {"id":"Q02","question":"Quels actifs exécutent nginx ?","reference_cypher":"MATCH (a:Asset)-[:RUNS]->(:Software {product:'nginx'}) RETURN DISTINCT a.hostname"}]

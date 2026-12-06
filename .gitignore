@@ -27,3 +27,10 @@ eval/runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
