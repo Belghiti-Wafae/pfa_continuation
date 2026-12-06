@@ -234,10 +234,10 @@ Détails : `docs/protocole_evaluation.md`.
 
 | Membre | Rôle |
 |---|---|
-| [ ] | Chef de projet |
-| [ ] | Responsable évaluation |
-| [ ] | Responsable infrastructure |
-| [ ] | Responsable rapport |
+| wafae belghiti | Chef de projet |
+| khadija malki | Responsable évaluation |
+| wafae belghiti  | Responsable infrastructure |
+| khadija malki  | Responsable rapport |
 
 ## Dépannage
 
