@@ -185,6 +185,12 @@ Détails : `docs/protocole_evaluation.md`.
 - Données externes (NVD, EPSS, KEV, ATT&CK) traitées comme non fiables : téléchargées une fois, jamais exécutées.
 - Les chiffres et les sources du bulletin viennent du graphe, jamais du LLM, qui ne rédige que la justification.
 
+### Évaluation A3 des sources
+
+Depuis la racine du dépôt, lancez `python -m src.eval_a3`. Le script examine un échantillon reproductible de 30 recommandations parmi les 50 premières, vérifie les citations et les faits rendus par rapport au graphe, puis crée une feuille `eval/a3_review_<timestamp>.csv`. Il ne contacte pas les sites externes et son pré-contrôle ne constitue pas une confirmation de leur contenu.
+
+Un relecteur doit ouvrir les sources officielles et compléter `review_status` (`confirmed`, `incorrect` ou `unverifiable`) et `reviewer`; ajouter une note pour les deux derniers statuts. Finalisez ensuite avec `python -m src.eval_a3 --finalize-review eval/a3_review_<timestamp>.csv`. Le taux A3 final est calculé uniquement à partir des entrées confirmées par un humain. Le nom exact de la feuille est affiché par la première commande.
+
 ## Structure du dépôt
 
 ```

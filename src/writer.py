@@ -22,8 +22,8 @@ def justification(f):
     return (f"Score {f['score']}/100 : CVSS {f['cvss']}, EPSS {f['epss']*100:.1f} %, {f['n_assets']} actif(s) "
             f"concerné(s), dont {a['hostname']} (criticité {a['criticality']}/5, {a['exposure']}).")
 
-def bulletin(top=20):
-    fs = facts(top)
+def render_bulletin(top=20, items=None):
+    fs = facts(top) if items is None else items
     L = [f"# Bulletin de priorités - {date.today()}", "",
          "> Parc fictif. Aucune action automatique : toute remédiation passe par validation humaine (N6).", ""]
     for f in fs:
@@ -34,7 +34,11 @@ def bulletin(top=20):
         L += [f"## {f['rank']}. {f['cve']} - {f['score']}/100", f"- CVSS {f['cvss']} | EPSS {f['epss']*100:.1f} %",
               f"- Actifs : " + ", ".join(a["hostname"] for a in f["assets"]),
               f"**Justification.** {f['justification']}", "**Sources** : " + " · ".join(links), ""]
-    open("output/bulletin.md", "w", encoding="utf-8").write("\n".join(L))
+    return "\n".join(L)
+
+def bulletin(top=20):
+    fs = facts(top)
+    open("output/bulletin.md", "w", encoding="utf-8").write(render_bulletin(top, fs))
     return fs
 
 if __name__ == "__main__":

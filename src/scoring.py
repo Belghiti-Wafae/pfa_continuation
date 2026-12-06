@@ -11,7 +11,7 @@ def pair_score(cvss, epss, crit, exposure, w=W):
 
 PAIRS = """MATCH (a:Asset)-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE)
 RETURN DISTINCT a.id AS asset, a.hostname AS hostname, a.criticality AS crit, a.exposure AS exposure,
-       c.id AS cve, coalesce(c.cvss,0.0) AS cvss, coalesce(c.epss,0.0) AS epss"""
+       c.id AS cve, c.cvss AS cvss, coalesce(c.epss,0.0) AS epss"""
 
 def aggregate(pairs, w=W):
     per = {}
