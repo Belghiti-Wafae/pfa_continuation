@@ -1,0 +1,99 @@
+{
+  "timestamp_utc": "2026-12-06T16:26:47+00:00",
+  "kind": "A1",
+  "git_commit": "18093b4bae2c3984f70005322767597d7486eb6c",
+  "git_dirty": true,
+  "model": "ollama:qwen2.5-coder:3b",
+  "seed": 42,
+  "temperature": 0.0,
+  "python": "3.12.6",
+  "params": {
+    "test_set": "CVE affectant les logiciels de l'inventaire; positives CISA KEV",
+    "n_trials": 200,
+    "ks": [
+      10,
+      20,
+      50
+    ],
+    "seed": 42,
+    "n_cve": 1027,
+    "n_kev": 19,
+    "kev_date": "2026-12-04T18:49:17.5459Z",
+    "epss_dates": [
+      "2026-12-04"
+    ]
+  },
+  "metrics": {
+    "CVSS seul (baseline)": {
+      "precision@10": 0.247,
+      "precision@10_std": 0.10672862783714593,
+      "precision@20": 0.22025,
+      "precision@20_std": 0.07316035470116311,
+      "precision@50": 0.2,
+      "precision@50_std": 0.0,
+      "recall@10": 0.13,
+      "recall@10_std": 0.056172962019550486,
+      "recall@20": 0.23184210526315788,
+      "recall@20_std": 0.07701089968543486,
+      "recall@50": 0.5263157894736842,
+      "recall@50_std": 0.0,
+      "mean_rank": 79.62,
+      "mean_rank_std": 3.384419900210644,
+      "median_rank": 45.29,
+      "median_rank_std": 3.723694402068999,
+      "auc": 0.9309325396825396,
+      "auc_std": 0.003357559424812147,
+      "n": 1027,
+      "n_kev": 19
+    },
+    "EPSS seul": {
+      "precision@10": 0.9,
+      "precision@10_std": 0.0,
+      "precision@20": 0.75,
+      "precision@20_std": 0.0,
+      "precision@50": 0.36,
+      "precision@50_std": 0.0,
+      "recall@10": 0.47368421052631576,
+      "recall@10_std": 0.0,
+      "recall@20": 0.7894736842105263,
+      "recall@20_std": 0.0,
+      "recall@50": 0.9473684210526315,
+      "recall@50_std": 0.0,
+      "mean_rank": 15.144736842105264,
+      "mean_rank_std": 0.14420956588231848,
+      "median_rank": 11,
+      "median_rank_std": 0.0,
+      "auc": 0.9948960944026733,
+      "auc_std": 0.0001430650455181764,
+      "n": 1027,
+      "n_kev": 19
+    },
+    "Score F6": {
+      "precision@10": 0.5,
+      "precision@10_std": 0.0,
+      "precision@20": 0.45,
+      "precision@20_std": 0.0,
+      "precision@50": 0.3,
+      "precision@50_std": 0.0,
+      "recall@10": 0.2631578947368421,
+      "recall@10_std": 0.0,
+      "recall@20": 0.47368421052631576,
+      "recall@20_std": 0.0,
+      "recall@50": 0.7894736842105263,
+      "recall@50_std": 0.0,
+      "mean_rank": 34.60315789473684,
+      "mean_rank_std": 0.02623144377763323,
+      "median_rank": 25,
+      "median_rank_std": 0.0,
+      "auc": 0.9755921052631579,
+      "auc_std": 2.60232577159174e-05,
+      "n": 1027,
+      "n_kev": 19
+    },
+    "Comparaison F6 vs CVSS": {
+      "delta_auc_f6_moins_cvss": 0.04465956558061823,
+      "delta_precision@20_f6_moins_cvss": 0.22975,
+      "critere_succes": true
+    }
+  }
+}

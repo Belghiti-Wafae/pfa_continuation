@@ -1,2 +1,152 @@
-[{"id":"Q01","question":"Combien d'actifs y a-t-il dans le parc ?","reference_cypher":"MATCH (a:Asset) RETURN count(a)"},
- {"id":"Q02","question":"Quels actifs exécutent nginx ?","reference_cypher":"MATCH (a:Asset)-[:RUNS]->(:Software {product:'nginx'}) RETURN DISTINCT a.hostname"}]
+[
+  {
+    "id": "Q01",
+    "question": "Combien d'actifs y a-t-il dans le parc ?",
+    "reference_cypher": "MATCH (a:Asset) RETURN count(a) AS total_assets"
+  },
+  {
+    "id": "Q02",
+    "question": "Quels sont les noms d'hôtes des actifs qui exécutent nginx ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software {product:'nginx'}) RETURN DISTINCT a.hostname AS hostname"
+  },
+  {
+    "id": "Q03",
+    "question": "Combien de CVE sont présentes dans le graphe ?",
+    "reference_cypher": "MATCH (c:CVE) RETURN count(c) AS total_cves"
+  },
+  {
+    "id": "Q04",
+    "question": "Quels produits logiciels sont présents dans le parc ?",
+    "reference_cypher": "MATCH (s:Software) RETURN DISTINCT s.product AS product ORDER BY product"
+  },
+  {
+    "id": "Q05",
+    "question": "Quels hôtes sont dans l'environnement de production ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'prod'}) RETURN a.hostname AS hostname ORDER BY hostname"
+  },
+  {
+    "id": "Q06",
+    "question": "Quels sont les noms d'hôtes des actifs dont la criticité est égale à 5 ?",
+    "reference_cypher": "MATCH (a:Asset {criticality:5}) RETURN a.hostname AS hostname ORDER BY hostname"
+  },
+  {
+    "id": "Q07",
+    "question": "Combien d'actifs sont exposés à Internet ?",
+    "reference_cypher": "MATCH (a:Asset {exposure:'internet'}) RETURN count(a) AS total_assets"
+  },
+  {
+    "id": "Q08",
+    "question": "Combien d'actifs y a-t-il dans chaque environnement ?",
+    "reference_cypher": "MATCH (a:Asset) RETURN a.environment AS environment, count(a) AS total_assets ORDER BY environment"
+  },
+  {
+    "id": "Q09",
+    "question": "Combien d'actifs y a-t-il pour chaque rôle ?",
+    "reference_cypher": "MATCH (a:Asset) RETURN a.role AS role, count(a) AS total_assets ORDER BY role"
+  },
+  {
+    "id": "Q10",
+    "question": "Quelles versions de nginx sont installées et sur combien d'actifs chacune tourne-t-elle ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software {product:'nginx'}) RETURN s.version AS version, count(DISTINCT a) AS total_assets ORDER BY version"
+  },
+  {
+    "id": "Q11",
+    "question": "Combien de CVE affectent nginx dans au moins une version installée ?",
+    "reference_cypher": "MATCH (c:CVE)-[:AFFECTS]->(:Software {product:'nginx'}) RETURN count(DISTINCT c) AS total_cves"
+  },
+  {
+    "id": "Q12",
+    "question": "Quels identifiants CVE affectent OpenSSL version 3.0.2, avec toutes leurs métadonnées disponibles ?",
+    "reference_cypher": "MATCH (c:CVE)-[:AFFECTS]->(:Software {product:'openssl', version:'3.0.2'}) RETURN DISTINCT c.id AS cve, c.cvss AS cvss, c.severity AS severity, c.epss AS epss, c.epss_percentile AS epss_percentile, c.published AS published, c.description AS description, c.cwe AS cwe, c.url AS url ORDER BY cve"
+  },
+  {
+    "id": "Q13",
+    "question": "Quelles sont les dix CVE ayant le CVSS le plus élevé ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.cvss IS NOT NULL RETURN c.id AS cve, c.cvss AS cvss ORDER BY cvss DESC, cve ASC LIMIT 10"
+  },
+  {
+    "id": "Q14",
+    "question": "Combien de CVE ont une sévérité critique ?",
+    "reference_cypher": "MATCH (c:CVE {severity:'CRITICAL'}) RETURN count(c) AS total_cves"
+  },
+  {
+    "id": "Q15",
+    "question": "Quels identifiants et noms de techniques ATT&CK sont dans le graphe ?",
+    "reference_cypher": "MATCH (t:Technique) RETURN t.id AS technique, t.name AS name ORDER BY technique"
+  },
+  {
+    "id": "Q16",
+    "question": "Combien de techniques ATT&CK sont présentes dans le graphe ?",
+    "reference_cypher": "MATCH (t:Technique) RETURN count(t) AS total_techniques"
+  },
+  {
+    "id": "Q17",
+    "question": "Combien de CVE sont reliées à la technique ATT&CK T1190 ?",
+    "reference_cypher": "MATCH (c:CVE)-[:MAPPED_TO]->(:Technique {id:'T1190'}) RETURN count(DISTINCT c) AS total_cves"
+  },
+  {
+    "id": "Q18",
+    "question": "Quels identifiants CVE sont reliés à la technique ATT&CK T1499, avec toutes leurs métadonnées disponibles ?",
+    "reference_cypher": "MATCH (c:CVE)-[:MAPPED_TO]->(:Technique {id:'T1499'}) RETURN DISTINCT c.id AS cve, c.cvss AS cvss, c.severity AS severity, c.epss AS epss, c.epss_percentile AS epss_percentile, c.published AS published, c.description AS description, c.cwe AS cwe, c.url AS url ORDER BY cve"
+  },
+  {
+    "id": "Q19",
+    "question": "Combien de combinaisons produit-version logicielles distinctes sont dans le graphe ?",
+    "reference_cypher": "MATCH (s:Software) WHERE s.product IS NOT NULL AND s.version IS NOT NULL WITH DISTINCT s.product AS product, s.version AS version RETURN count(*) AS total_product_version_combinations"
+  },
+  {
+    "id": "Q20",
+    "question": "Combien de versions logicielles sont recensées pour chaque éditeur ?",
+    "reference_cypher": "MATCH (s:Software) RETURN s.vendor AS vendor, count(s) AS total_versions ORDER BY vendor"
+  },
+  {
+    "id": "Q21",
+    "question": "Quels hôtes de production sont exposés à Internet ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'prod', exposure:'internet'}) RETURN a.hostname AS hostname ORDER BY hostname"
+  },
+  {
+    "id": "Q22",
+    "question": "Quelles sont les dix CVE du parc avec la probabilité EPSS la plus élevée, avec leur score ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.epss IS NOT NULL RETURN c.id AS cve, c.epss AS epss ORDER BY epss DESC, cve ASC LIMIT 10"
+  },
+  {
+    "id": "Q23",
+    "question": "Combien de CVE n'ont pas de score CVSS renseigné ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.cvss IS NULL RETURN count(c) AS total_cves"
+  },
+  {
+    "id": "Q24",
+    "question": "Quelles sont les dix CVE les plus récemment publiées, avec leur date ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.published IS NOT NULL RETURN c.id AS cve, c.published AS published ORDER BY published DESC, cve ASC LIMIT 10"
+  },
+  {
+    "id": "Q25",
+    "question": "Combien d'actifs exécutent chaque produit logiciel ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software) RETURN s.product AS product, count(DISTINCT a) AS total_assets ORDER BY product"
+  },
+  {
+    "id": "Q26",
+    "question": "Quels sont les cinq actifs affectés par le plus grand nombre de CVE distinctes ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE) WITH a, count(DISTINCT c) AS total_cves RETURN a.hostname AS hostname, total_cves ORDER BY total_cves DESC, hostname ASC LIMIT 5"
+  },
+  {
+    "id": "Q27",
+    "question": "Combien de couples distincts actif-CVE sont concernés par au moins une vulnérabilité ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE) WITH DISTINCT a, c RETURN count(*) AS total_asset_cve_pairs"
+  },
+  {
+    "id": "Q28",
+    "question": "Combien de CVE sont associées à chaque technique ATT&CK ?",
+    "reference_cypher": "MATCH (t:Technique)<-[:MAPPED_TO]-(c:CVE) RETURN t.id AS technique, count(DISTINCT c) AS total_cves ORDER BY technique"
+  },
+  {
+    "id": "Q29",
+    "question": "Quels sont les noms d'hôtes des actifs qui exécutent OpenSSH version 7.4 ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software {product:'openssh', version:'7.4'}) RETURN DISTINCT a.hostname AS hostname ORDER BY hostname"
+  },
+  {
+    "id": "Q30",
+    "question": "Combien de CVE affectent au moins un actif de criticité maximale ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE) WHERE a.criticality = 5 RETURN count(DISTINCT c) AS total_cves"
+  }
+]

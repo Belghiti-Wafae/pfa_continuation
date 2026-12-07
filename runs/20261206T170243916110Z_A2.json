@@ -1,0 +1,295 @@
+{
+  "timestamp_utc": "2026-12-06T17:02:43+00:00",
+  "kind": "A2",
+  "git_commit": "18093b4bae2c3984f70005322767597d7486eb6c",
+  "git_dirty": true,
+  "model": "ollama:qwen2.5-coder:3b",
+  "seed": 42,
+  "temperature": 0.0,
+  "python": "3.12.6",
+  "params": {
+    "test_set": "eval/questions.json",
+    "n_questions": 30,
+    "seed": 42,
+    "questions_sha256": "e52a42aac9f62aad22b7b26c117eb827c9c5c4fc04472b5317eeffbc6148942b",
+    "prompt_sha256": "f65dc0e8383dfa4c41678de82aae230d06fa96d367e01697676937bb73a600eb",
+    "run_type": "itératif sur jeu pilote"
+  },
+  "metrics": {
+    "n": 30,
+    "taux_execution": 1.0,
+    "exactitude": 0.43333333333333335,
+    "par_question": [
+      {
+        "id": "Q01",
+        "question": "Combien d'actifs y a-t-il dans le parc ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset) RETURN count(a)",
+        "error": null
+      },
+      {
+        "id": "Q02",
+        "question": "Quels actifs exécutent nginx ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software {product: 'nginx'}) RETURN a.id, a.hostname, a.role, a.environment, a.exposure, a.criticality",
+        "error": null
+      },
+      {
+        "id": "Q03",
+        "question": "Combien de CVE sont présentes dans le graphe ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (c:CVE) RETURN count(c)",
+        "error": null
+      },
+      {
+        "id": "Q04",
+        "question": "Quels produits logiciels sont présents dans le parc ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software) RETURN s.product",
+        "error": null
+      },
+      {
+        "id": "Q05",
+        "question": "Quels hôtes sont dans l'environnement de production ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset {environment: 'prod'}) RETURN a.hostname",
+        "error": null
+      },
+      {
+        "id": "Q06",
+        "question": "Quels actifs ont une criticité égale à 5 ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset {criticality: 5}) RETURN a.id, a.hostname, a.role, a.environment, a.exposure",
+        "error": null
+      },
+      {
+        "id": "Q07",
+        "question": "Combien d'actifs sont exposés à Internet ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset {exposure:'internet'}) RETURN count(a)",
+        "error": null
+      },
+      {
+        "id": "Q08",
+        "question": "Combien d'actifs y a-t-il dans chaque environnement ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)\nRETURN a.environment, count(a) AS count\nORDER BY count DESC",
+        "error": null
+      },
+      {
+        "id": "Q09",
+        "question": "Combien d'actifs y a-t-il pour chaque rôle ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)\nRETURN a.role, count(a) AS count\nORDER BY count DESC",
+        "error": null
+      },
+      {
+        "id": "Q10",
+        "question": "Quelles versions de nginx sont installées et sur combien d'actifs chacune tourne-t-elle ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software {product:'nginx'})\nWHERE s.version IS NOT NULL\nRETURN s.version, COUNT(a) AS count\nORDER BY count DESC",
+        "error": null
+      },
+      {
+        "id": "Q11",
+        "question": "Combien de CVE affectent nginx dans au moins une version installée ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software {product: 'nginx'})-[:AFFECTS]->(cve:CVE)\nRETURN count(DISTINCT cve.id)",
+        "error": null
+      },
+      {
+        "id": "Q12",
+        "question": "Quelles CVE affectent OpenSSL version 3.0.2 ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software {product: 'openssl', version: '3.0.2'})-[:AFFECTS]->(cve:CVE)\nRETURN cve.id, cve.severity, cve.epss, cve.epss_percentile, cve.published, cve.description",
+        "error": null
+      },
+      {
+        "id": "Q13",
+        "question": "Quelles sont les dix CVE ayant le CVSS le plus élevé ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (cve:CVE)\nRETURN cve.id, cve.cvss\nORDER BY cve.cvss DESC\nLIMIT 10",
+        "error": null
+      },
+      {
+        "id": "Q14",
+        "question": "Combien de CVE ont une sévérité critique ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (cve:CVE {severity:'CRITICAL'}) RETURN count(cve)",
+        "error": null
+      },
+      {
+        "id": "Q15",
+        "question": "Quels identifiants et noms de techniques ATT&CK sont dans le graphe ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (t:Technique)\nRETURN t.id, t.name",
+        "error": null
+      },
+      {
+        "id": "Q16",
+        "question": "Combien de techniques ATT&CK sont présentes dans le graphe ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (t:Technique) RETURN count(t)",
+        "error": null
+      },
+      {
+        "id": "Q17",
+        "question": "Combien de CVE sont reliées à la technique ATT&CK T1190 ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (t:Technique {id: 'T1190'})-[:MAPPED_TO]->(cve:CVE)\nRETURN count(cve)",
+        "error": null
+      },
+      {
+        "id": "Q18",
+        "question": "Quelles CVE sont reliées à la technique ATT&CK T1499 ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (t:Technique {id: 'T1499'})-[:MAPPED_TO]->(cve:CVE)\nRETURN cve.id",
+        "error": null
+      },
+      {
+        "id": "Q19",
+        "question": "Combien de combinaisons produit-version logicielles distinctes sont dans le graphe ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software)\nRETURN DISTINCT s.product, s.version",
+        "error": null
+      },
+      {
+        "id": "Q20",
+        "question": "Combien de versions logicielles sont recensées pour chaque éditeur ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software)\nRETURN s.vendor, count(s)\nORDER BY count(s) DESC",
+        "error": null
+      },
+      {
+        "id": "Q21",
+        "question": "Quels hôtes de production sont exposés à Internet ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset {environment:'prod', exposure:'internet'}) RETURN a.hostname",
+        "error": null
+      },
+      {
+        "id": "Q22",
+        "question": "Quelles sont les dix CVE du parc avec la probabilité EPSS la plus élevée, avec leur score ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (cve:CVE)-[:AFFECTS]->(s:Software)\nRETURN cve.id, cve.epss, cve.severity\nORDER BY cve.epss DESC\nLIMIT 10",
+        "error": null
+      },
+      {
+        "id": "Q23",
+        "question": "Combien de CVE n'ont pas de score CVSS renseigné ?",
+        "executed": true,
+        "exact": true,
+        "attempts": 1,
+        "cypher": "MATCH (cve:CVE)\nWHERE cve.cvss IS NULL\nRETURN count(cve)",
+        "error": null
+      },
+      {
+        "id": "Q24",
+        "question": "Quelles sont les dix CVE les plus récemment publiées, avec leur date ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (cve:CVE)\nRETURN cve.id, cve.published ORDER BY cve.published DESC LIMIT 10",
+        "error": null
+      },
+      {
+        "id": "Q25",
+        "question": "Combien d'actifs exécutent chaque produit logiciel ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (s:Software)-[:RUNS]->(a:Asset)\nRETURN s.product, count(a) AS count\nORDER BY count DESC",
+        "error": null
+      },
+      {
+        "id": "Q26",
+        "question": "Quels sont les cinq actifs affectés par le plus grand nombre de CVE distinctes ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software)-[:AFFECTS]->(cve:CVE)\nWITH a, count(DISTINCT cve.id) AS cve_count\nORDER BY cve_count DESC\nLIMIT 5\nRETURN a.id, a.hostname, a.role, a.environment, a.exposure, a.criticality",
+        "error": null
+      },
+      {
+        "id": "Q27",
+        "question": "Combien de couples distincts actif-CVE sont concernés par au moins une vulnérabilité ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software)-[:AFFECTS]->(cve:CVE)\nRETURN DISTINCT a.id, cve.id",
+        "error": null
+      },
+      {
+        "id": "Q28",
+        "question": "Combien de CVE sont associées à chaque technique ATT&CK ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (t:Technique)-[:MAPPED_TO]->(cve:CVE)\nRETURN t.id, count(cve)\nORDER BY count(cve) DESC",
+        "error": null
+      },
+      {
+        "id": "Q29",
+        "question": "Quels actifs exécutent OpenSSH version 7.4 ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset)-[:RUNS]->(s:Software {product: 'openssh', version: '7.4'}) RETURN a.hostname, a.id",
+        "error": null
+      },
+      {
+        "id": "Q30",
+        "question": "Combien de CVE affectent au moins un actif de criticité maximale ?",
+        "executed": true,
+        "exact": false,
+        "attempts": 1,
+        "cypher": "MATCH (a:Asset {criticality: 5})-[:RUNS]->(s:Software)-[:AFFECTS]->(cve:CVE)\nRETURN count(DISTINCT cve.id)",
+        "error": null
+      }
+    ]
+  }
+}

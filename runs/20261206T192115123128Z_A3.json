@@ -1,0 +1,1216 @@
+{
+  "timestamp_utc": "2026-12-06T19:21:15+00:00",
+  "kind": "A3",
+  "git_commit": "18093b4bae2c3984f70005322767597d7486eb6c",
+  "git_dirty": true,
+  "model": "ollama:qwen2.5-coder:7b",
+  "seed": 42,
+  "temperature": 0.0,
+  "python": "3.12.6",
+  "params": {
+    "test_set": "50 recommandations du bulletin générées depuis le graphe",
+    "n_candidates": 50,
+    "n_recommendations": 30,
+    "seed": 42,
+    "bulletin_sha256": "e2cbe85e247a5c77cdd41a43517dffb15d0901662c9b68ca0dfca85412b89905",
+    "review_sheet": "eval/a3_review_20261206T192115Z.csv",
+    "run_type": "contrôle automatique préalable à la revue humaine"
+  },
+  "metrics": {
+    "n": 30,
+    "n_candidates": 50,
+    "n_auto_conform": 30,
+    "taux_sources_auto_conformes": 1.0,
+    "par_recommandation": [
+      {
+        "sample_order": 1,
+        "rank": 41,
+        "cve": "CVE-2024-5585",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 81.18,
+        "cvss": 7.7,
+        "epss": 0.28807,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "cms-prod-015",
+          "web-staging-057",
+          "web-dev-041"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-5585"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-5585"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ],
+          [
+            "ATT&CK T1059",
+            "https://attack.mitre.org/techniques/T1059"
+          ]
+        ]
+      },
+      {
+        "sample_order": 2,
+        "rank": 8,
+        "cve": "CVE-2022-2068",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 91.54,
+        "cvss": 7.3,
+        "epss": 0.96391,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-2068"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-2068"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ],
+          [
+            "ATT&CK T1059",
+            "https://attack.mitre.org/techniques/T1059"
+          ]
+        ]
+      },
+      {
+        "sample_order": 3,
+        "rank": 2,
+        "cve": "CVE-2026-109618",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 99.4,
+        "cvss": 9.8,
+        "epss": 0.99999,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "cms-prod-007",
+          "web-prod-009",
+          "cms-prod-015"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-109618"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2026-109618"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 4,
+        "rank": 18,
+        "cve": "CVE-2024-38475",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 87.3,
+        "cvss": 9.1,
+        "epss": 0.99957,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-015",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-38475"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-38475"
+          ]
+        ]
+      },
+      {
+        "sample_order": 5,
+        "rank": 16,
+        "cve": "CVE-2023-0286",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 87.55,
+        "cvss": 7.4,
+        "epss": 0.61757,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-0286"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2023-0286"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 6,
+        "rank": 15,
+        "cve": "CVE-2023-25690",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 87.71,
+        "cvss": 9.8,
+        "epss": 0.83968,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055",
+          "cms-dev-023"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-25690"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2023-25690"
+          ]
+        ]
+      },
+      {
+        "sample_order": 7,
+        "rank": 9,
+        "cve": "CVE-2022-1292",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 90.11,
+        "cvss": 7.3,
+        "epss": 0.83056,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-1292"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-1292"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ],
+          [
+            "ATT&CK T1059",
+            "https://attack.mitre.org/techniques/T1059"
+          ]
+        ]
+      },
+      {
+        "sample_order": 8,
+        "rank": 7,
+        "cve": "CVE-2023-44487",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 92.5,
+        "cvss": 7.5,
+        "epss": 0.99999,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-44487"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2023-44487"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 9,
+        "rank": 35,
+        "cve": "CVE-2019-6111",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 82.48,
+        "cvss": 5.9,
+        "epss": 0.58204,
+        "assets": [
+          "web-prod-033",
+          "web-prod-009",
+          "db-prod-011",
+          "web-prod-017",
+          "db-prod-019"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2019-6111"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2019-6111"
+          ],
+          [
+            "ATT&CK T1005",
+            "https://attack.mitre.org/techniques/T1005"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 10,
+        "rank": 6,
+        "cve": "CVE-2026-123158",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 93.24,
+        "cvss": 8.1,
+        "epss": 0.89631,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "cms-prod-007",
+          "web-prod-009",
+          "cms-prod-015"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-123158"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2026-123158"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ],
+          [
+            "ATT&CK T1078",
+            "https://attack.mitre.org/techniques/T1078"
+          ]
+        ]
+      },
+      {
+        "sample_order": 11,
+        "rank": 38,
+        "cve": "CVE-2022-3602",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 81.56,
+        "cvss": 7.5,
+        "epss": 0.9077,
+        "assets": [
+          "web-prod-009",
+          "app-dev-010",
+          "app-dev-042",
+          "ci-prod-013",
+          "web-dev-041"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-3602"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-3602"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 12,
+        "rank": 28,
+        "cve": "CVE-2026-87902",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 83.88,
+        "cvss": 8.1,
+        "epss": 0.95769,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-015",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-87902"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2026-87902"
+          ],
+          [
+            "ATT&CK T1078",
+            "https://attack.mitre.org/techniques/T1078"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 13,
+        "rank": 3,
+        "cve": "CVE-2021-3711",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 98.23,
+        "cvss": 9.8,
+        "epss": 0.88583,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-017",
+          "app-prod-034",
+          "ci-prod-021"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-3711"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2021-3711"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 14,
+        "rank": 48,
+        "cve": "CVE-2022-22719",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 79.03,
+        "cvss": 7.5,
+        "epss": 0.69803,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055",
+          "cms-dev-023"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-22719"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-22719"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 15,
+        "rank": 50,
+        "cve": "CVE-2022-22721",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 78.93,
+        "cvss": 9.1,
+        "epss": 0.41861,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055",
+          "cms-dev-023"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-22721"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-22721"
+          ]
+        ]
+      },
+      {
+        "sample_order": 16,
+        "rank": 14,
+        "cve": "CVE-2020-11984",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 88.43,
+        "cvss": 9.8,
+        "epss": 0.90439,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-031"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2020-11984"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2020-11984"
+          ]
+        ]
+      },
+      {
+        "sample_order": 17,
+        "rank": 45,
+        "cve": "CVE-2024-23897",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 80.24,
+        "cvss": 9.8,
+        "epss": 0.99999,
+        "assets": [
+          "ci-prod-021",
+          "ci-prod-037",
+          "ci-prod-013",
+          "ci-prod-005",
+          "ci-dev-029"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-23897"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-23897"
+          ],
+          [
+            "ATT&CK T1078",
+            "https://attack.mitre.org/techniques/T1078"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 18,
+        "rank": 33,
+        "cve": "CVE-2021-44224",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 82.72,
+        "cvss": 8.2,
+        "epss": 0.82295,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-031",
+          "cms-dev-023"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-44224"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2021-44224"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 19,
+        "rank": 37,
+        "cve": "CVE-2022-3786",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 81.74,
+        "cvss": 7.5,
+        "epss": 0.92488,
+        "assets": [
+          "web-prod-009",
+          "app-dev-010",
+          "app-dev-042",
+          "ci-prod-013",
+          "web-dev-041"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-3786"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-3786"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 20,
+        "rank": 47,
+        "cve": "CVE-2022-21662",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 79.77,
+        "cvss": 8.0,
+        "epss": 0.64529,
+        "assets": [
+          "cms-prod-015",
+          "cms-prod-031",
+          "cms-dev-039"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-21662"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-21662"
+          ],
+          [
+            "ATT&CK T1059.007",
+            "https://attack.mitre.org/techniques/T1059/007"
+          ]
+        ]
+      },
+      {
+        "sample_order": 21,
+        "rank": 43,
+        "cve": "CVE-2021-39275",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 80.76,
+        "cvss": 9.8,
+        "epss": 0.40697,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-031"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-39275"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2021-39275"
+          ]
+        ]
+      },
+      {
+        "sample_order": 22,
+        "rank": 23,
+        "cve": "CVE-2021-26691",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 85.72,
+        "cvss": 9.8,
+        "epss": 0.68289,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-031"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2021-26691"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2021-26691"
+          ]
+        ]
+      },
+      {
+        "sample_order": 23,
+        "rank": 21,
+        "cve": "CVE-2023-2650",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 86.56,
+        "cvss": 6.5,
+        "epss": 0.73721,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-2650"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2023-2650"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 24,
+        "rank": 29,
+        "cve": "CVE-2022-21661",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 83.78,
+        "cvss": 8.0,
+        "epss": 0.97795,
+        "assets": [
+          "cms-prod-015",
+          "cms-prod-031",
+          "cms-dev-039"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-21661"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-21661"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ]
+        ]
+      },
+      {
+        "sample_order": 25,
+        "rank": 31,
+        "cve": "CVE-2025-15467",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 83.59,
+        "cvss": 8.8,
+        "epss": 0.74793,
+        "assets": [
+          "web-prod-009",
+          "app-staging-018",
+          "app-dev-010",
+          "ci-prod-037",
+          "app-dev-042"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2025-15467"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2025-15467"
+          ],
+          [
+            "ATT&CK T1190",
+            "https://attack.mitre.org/techniques/T1190"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 26,
+        "rank": 42,
+        "cve": "CVE-2024-38476",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 80.97,
+        "cvss": 9.8,
+        "epss": 0.41611,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-015",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-38476"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-38476"
+          ],
+          [
+            "ATT&CK T1005",
+            "https://attack.mitre.org/techniques/T1005"
+          ]
+        ]
+      },
+      {
+        "sample_order": 27,
+        "rank": 49,
+        "cve": "CVE-2024-38472",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 78.98,
+        "cvss": 7.5,
+        "epss": 0.6947,
+        "assets": [
+          "cms-prod-007",
+          "cms-prod-015",
+          "cms-prod-047",
+          "cms-prod-031",
+          "cms-staging-055"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-38472"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-38472"
+          ]
+        ]
+      },
+      {
+        "sample_order": 28,
+        "rank": 34,
+        "cve": "CVE-2024-2511",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 82.66,
+        "cvss": 5.9,
+        "epss": 0.59304,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2024-2511"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2024-2511"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      },
+      {
+        "sample_order": 29,
+        "rank": 19,
+        "cve": "CVE-2023-48795",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 87.14,
+        "cvss": 5.9,
+        "epss": 0.94375,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "cms-prod-007",
+          "web-prod-009",
+          "cms-prod-015"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2023-48795"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2023-48795"
+          ]
+        ]
+      },
+      {
+        "sample_order": 30,
+        "rank": 44,
+        "cve": "CVE-2022-4450",
+        "automatic_verdict": "conform",
+        "checks": {
+          "cve_matches": true,
+          "score_matches": true,
+          "cvss_matches": true,
+          "epss_matches": true,
+          "assets_match": true,
+          "justification_matches": true,
+          "sources_match": true
+        },
+        "failed_checks": [],
+        "score": 80.57,
+        "cvss": 7.5,
+        "epss": 0.288,
+        "assets": [
+          "web-prod-033",
+          "web-prod-025",
+          "web-prod-009",
+          "web-prod-049",
+          "web-prod-017"
+        ],
+        "links": [
+          [
+            "NVD",
+            "https://nvd.nist.gov/vuln/detail/CVE-2022-4450"
+          ],
+          [
+            "EPSS",
+            "https://api.first.org/data/v1/epss?cve=CVE-2022-4450"
+          ],
+          [
+            "ATT&CK T1499",
+            "https://attack.mitre.org/techniques/T1499"
+          ]
+        ]
+      }
+    ]
+  }
+}
