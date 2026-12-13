@@ -31,6 +31,7 @@ def parse_bulletin(markdown):
         score_match = re.search(r"(?m)^- CVSS ([^|]+) \| EPSS ([\d.]+) %\s*$", section)
         assets_match = re.search(r"(?m)^- Actifs\s*:\s*(.*)$", section)
         justification_match = re.search(r"(?m)^\*\*Justification\.\*\*\s*(.*)$", section)
+        analysis_match = re.search(r"(?m)^\*\*Analyse[^*]*\*\*\s*(.*)$", section)
         sources_match = re.search(r"(?m)^\*\*Sources\*\*\s*:\s*(.*)$", section)
         links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", sources_match.group(1)) if sources_match else []
         recommendations.append({
@@ -44,6 +45,7 @@ def parse_bulletin(markdown):
                 if assets_match else None
             ),
             "justification": justification_match.group(1).strip() if justification_match else None,
+            "analysis": analysis_match.group(1).strip() if analysis_match else None,
             "links": links,
         })
     return recommendations
@@ -77,6 +79,19 @@ def _close(actual, expected, tolerance):
     if expected is None:
         return actual is None
     return actual is not None and math.isclose(actual, expected, abs_tol=tolerance, rel_tol=0)
+
+
+def _analysis_ok(text, fact):
+    """L'analyse rédigée par le LLM ne doit contenir aucun nombre absent des faits (hors identifiants CVE/ATT&CK)."""
+    if not text:
+        return True
+    text = re.sub(r"CVE-\d{4}-\d+|T\d{4}(\.\d{3})?", "", text)
+    allowed = [fact["score"], fact["cvss"] or 0, fact["epss"], fact["epss"] * 100, fact.get("pct") or 0,
+               (fact.get("pct") or 0) * 100, fact["n_assets"], 100, 5]
+    for asset in fact["assets"]:
+        allowed += [asset["criticality"], asset.get("score", 0)]
+    numbers = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", text)]
+    return all(any(abs(n - a) <= max(0.06, 0.006 * abs(a)) for a in allowed) for n in numbers)
 
 
 def _justification_matches(text, fact):
@@ -128,6 +143,7 @@ def evaluate_a3(markdown, facts, seed=42, top_n=50, sample_size=30):
                 asset["hostname"] for asset in fact["assets"][:5]
             ],
             "justification_matches": _justification_matches(recommendation["justification"], fact),
+            "analysis_numbers": _analysis_ok(recommendation.get("analysis"), fact),
             "sources_match": recommendation["links"] == _expected_links(fact),
         }
         failed_checks = [name for name, passed in checks.items() if not passed]
@@ -239,7 +255,7 @@ def run_a3(seed=42, top_n=50, sample_size=30):
     from src.writer import facts as build_facts, render_bulletin
 
     facts = build_facts(top_n)
-    markdown = render_bulletin(top_n, facts)
+    markdown = render_bulletin(top_n, facts, with_analysis=os.getenv("A3_WITH_ANALYSIS") == "1")
     result = evaluate_a3(markdown, facts, seed=seed, top_n=top_n, sample_size=sample_size)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     review_path = f"eval/a3_review_{run_id}.csv"

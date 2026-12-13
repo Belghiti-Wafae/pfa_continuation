@@ -1,7 +1,8 @@
-# Image minimale à adapter. Figer la version de Python utilisée.
-FROM python:3.11-slim
+FROM python:3.12.8-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/* && git config --global --add safe.directory /app
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["python", "src/main.py"]
+CMD ["python", "run_all.py"]

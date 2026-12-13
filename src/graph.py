@@ -3,13 +3,20 @@ from dotenv import load_dotenv
 from neo4j import GraphDatabase
 from src.inventory import read_inventory
 load_dotenv()
-_driver = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
-                               auth=(os.getenv("NEO4J_USER", "neo4j"), os.environ["NEO4J_PASSWORD"]))
+_driver = None
+
+def driver():
+    """Connexion créée au premier usage : importer le module ne demande plus NEO4J_PASSWORD."""
+    global _driver
+    if _driver is None:
+        _driver = GraphDatabase.driver(os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+                                       auth=(os.getenv("NEO4J_USER", "neo4j"), os.environ["NEO4J_PASSWORD"]))
+    return _driver
 
 def read(q, **p):    # lecture seule : protège contre toute écriture
-    with _driver.session() as s: return s.execute_read(lambda tx: [r.data() for r in tx.run(q, **p)])
+    with driver().session() as s: return s.execute_read(lambda tx: [r.data() for r in tx.run(q, **p)])
 def write(q, **p):
-    with _driver.session() as s: return s.execute_write(lambda tx: tx.run(q, **p).consume())
+    with driver().session() as s: return s.execute_write(lambda tx: tx.run(q, **p).consume())
 def chunks(l, n=500):
     for i in range(0, len(l), n): yield l[i:i+n]
 def load(f): return json.load(open(f"data/processed/{f}.json", encoding="utf-8"))

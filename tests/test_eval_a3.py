@@ -131,3 +131,15 @@ def test_finalize_review_rejects_unreviewed_recommendations(tmp_path):
 
     with pytest.raises(ValueError, match="Statut de revue invalide"):
         eval_a3.finalize_review(str(review_path))
+
+
+def test_a3_flags_invented_number_in_llm_analysis():
+    facts = _sample_facts()
+    markdown = _bulletin(facts)
+    sample = eval_a3.evaluate_a3(markdown, facts)["par_recommandation"][0]
+    marker = f"**Justification.**"
+    start = markdown.index(f"## {sample['rank']}. {sample['cve']}")
+    pos = markdown.index("**Sources**", start)
+    markdown = markdown[:pos] + "**Analyse (rédigée par LLM, à relire).** Elle touche 47 serveurs.\n" + markdown[pos:]
+    checked = {i["cve"]: i for i in eval_a3.evaluate_a3(markdown, facts)["par_recommandation"]}
+    assert "analysis_numbers" in checked[sample["cve"]]["failed_checks"]

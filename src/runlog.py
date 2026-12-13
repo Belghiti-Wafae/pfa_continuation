@@ -23,7 +23,7 @@ def log_run(kind, params, metrics):
     now = datetime.now(timezone.utc)
     commit = _git("rev-parse", "HEAD")
     dirty = bool(_git("status", "--porcelain"))
-    provider = os.getenv("LLM_PROVIDER", "groq")
+    provider = os.getenv("LLM_PROVIDER", "ollama")
     model = os.getenv("LLM_MODEL") or "(non configuré)"
     seed = int(os.getenv("SEED", "42"))
     temperature = float(os.getenv("LLM_TEMPERATURE", "0"))

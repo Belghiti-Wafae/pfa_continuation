@@ -1,0 +1,152 @@
+[
+  {
+    "id": "T01",
+    "question": "Combien d'actifs de production y a-t-il ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'prod'}) RETURN count(a)"
+  },
+  {
+    "id": "T02",
+    "question": "Combien d'actifs de développement y a-t-il ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'dev'}) RETURN count(a)"
+  },
+  {
+    "id": "T03",
+    "question": "Quels sont les identifiants (seulement l'id) des actifs exposés à Internet ?",
+    "reference_cypher": "MATCH (a:Asset {exposure:'internet'}) RETURN a.id"
+  },
+  {
+    "id": "T04",
+    "question": "Combien de CVE ont une sévérité HIGH ?",
+    "reference_cypher": "MATCH (c:CVE {severity:'HIGH'}) RETURN count(c)"
+  },
+  {
+    "id": "T05",
+    "question": "Quels sont les identifiants des CVE publiées en 2024 ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.published STARTS WITH '2024' RETURN c.id"
+  },
+  {
+    "id": "T06",
+    "question": "Quelle est la valeur maximale du score EPSS parmi les CVE ?",
+    "reference_cypher": "MATCH (c:CVE) RETURN max(c.epss)"
+  },
+  {
+    "id": "T07",
+    "question": "Combien de nœuds Software y a-t-il dans le graphe ?",
+    "reference_cypher": "MATCH (s:Software) RETURN count(s)"
+  },
+  {
+    "id": "T08",
+    "question": "Combien d'actifs distincts exécutent redis ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software {product:'redis'}) RETURN count(DISTINCT a)"
+  },
+  {
+    "id": "T09",
+    "question": "Quels sont les noms d'hôte (seulement hostname) des actifs qui exécutent jenkins ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software {product:'jenkins'}) RETURN DISTINCT a.hostname"
+  },
+  {
+    "id": "T10",
+    "question": "Combien de CVE distinctes affectent wordpress ?",
+    "reference_cypher": "MATCH (c:CVE)-[:AFFECTS]->(:Software {product:'wordpress'}) RETURN count(DISTINCT c)"
+  },
+  {
+    "id": "T11",
+    "question": "Quelles sont les versions distinctes de postgresql présentes dans l'inventaire ?",
+    "reference_cypher": "MATCH (s:Software {product:'postgresql'}) RETURN DISTINCT s.version"
+  },
+  {
+    "id": "T12",
+    "question": "Combien d'actifs ont une criticité inférieure ou égale à 2 ?",
+    "reference_cypher": "MATCH (a:Asset) WHERE a.criticality <= 2 RETURN count(a)"
+  },
+  {
+    "id": "T13",
+    "question": "Quels sont les identifiants des CVE dont le score CVSS est strictement inférieur à 5 ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.cvss < 5 RETURN c.id"
+  },
+  {
+    "id": "T14",
+    "question": "Combien de CVE ont un CVSS supérieur ou égal à 9 et un EPSS supérieur à 0.5 ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.cvss >= 9 AND c.epss > 0.5 RETURN count(c)"
+  },
+  {
+    "id": "T15",
+    "question": "Quels sont les noms d'hôte (seulement hostname) des actifs de production dont le rôle est 'db' ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'prod', role:'db'}) RETURN a.hostname"
+  },
+  {
+    "id": "T16",
+    "question": "Combien d'actifs y a-t-il pour chaque rôle ? (rôle, nombre)",
+    "reference_cypher": "MATCH (a:Asset) RETURN a.role, count(a)"
+  },
+  {
+    "id": "T17",
+    "question": "Quels identifiants de techniques ATT&CK sont associés à des CVE affectant des actifs exposés à Internet ? (sans doublon)",
+    "reference_cypher": "MATCH (a:Asset {exposure:'internet'})-[:RUNS]->(:Software)<-[:AFFECTS]-(:CVE)-[:MAPPED_TO]->(t:Technique) RETURN DISTINCT t.id"
+  },
+  {
+    "id": "T18",
+    "question": "Quelle est la tactique de la technique T1190 ?",
+    "reference_cypher": "MATCH (t:Technique {id:'T1190'}) RETURN t.tactic"
+  },
+  {
+    "id": "T19",
+    "question": "Combien de CVE distinctes sont associées à la technique T1499 ?",
+    "reference_cypher": "MATCH (c:CVE)-[:MAPPED_TO]->(:Technique {id:'T1499'}) RETURN count(DISTINCT c)"
+  },
+  {
+    "id": "T20",
+    "question": "Quels sont les 3 actifs ayant le plus de CVE distinctes ? Retourne seulement leur id, triés par nombre décroissant puis par id.",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE) WITH a, count(DISTINCT c) AS n ORDER BY n DESC, a.id LIMIT 3 RETURN a.id"
+  },
+  {
+    "id": "T21",
+    "question": "Quels produits logiciels (product, sans doublon) sont exécutés par des actifs de criticité 5 ?",
+    "reference_cypher": "MATCH (a:Asset {criticality:5})-[:RUNS]->(s:Software) RETURN DISTINCT s.product"
+  },
+  {
+    "id": "T22",
+    "question": "Combien de CVE distinctes affectent des actifs de staging ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'staging'})-[:RUNS]->(:Software)<-[:AFFECTS]-(c:CVE) RETURN count(DISTINCT c)"
+  },
+  {
+    "id": "T23",
+    "question": "Quels sont les identifiants des CVE dont la description contient le mot 'overflow' (sans tenir compte de la casse) ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE toLower(c.description) CONTAINS 'overflow' RETURN c.id"
+  },
+  {
+    "id": "T24",
+    "question": "Quelle est la moyenne des scores EPSS des CVE qui affectent nginx ?",
+    "reference_cypher": "MATCH (c:CVE)-[:AFFECTS]->(:Software {product:'nginx'}) RETURN avg(c.epss)"
+  },
+  {
+    "id": "T25",
+    "question": "Combien d'actifs exécutent à la fois nginx et php ?",
+    "reference_cypher": "MATCH (a:Asset)-[:RUNS]->(:Software {product:'nginx'}) MATCH (a)-[:RUNS]->(:Software {product:'php'}) RETURN count(DISTINCT a)"
+  },
+  {
+    "id": "T26",
+    "question": "Quels sont les noms d'hôte (seulement hostname) des actifs exposés à Internet qui exécutent http_server affecté par au moins une CVE de sévérité CRITICAL ?",
+    "reference_cypher": "MATCH (a:Asset {exposure:'internet'})-[:RUNS]->(:Software {product:'http_server'})<-[:AFFECTS]-(:CVE {severity:'CRITICAL'}) RETURN DISTINCT a.hostname"
+  },
+  {
+    "id": "T27",
+    "question": "Combien de CVE ont un identifiant CWE renseigné (non nul) ?",
+    "reference_cypher": "MATCH (c:CVE) WHERE c.cwe IS NOT NULL RETURN count(c)"
+  },
+  {
+    "id": "T28",
+    "question": "Combien de CVE affectent plus d'un nœud Software ?",
+    "reference_cypher": "MATCH (c:CVE)-[:AFFECTS]->(s:Software) WITH c, count(s) AS n WHERE n > 1 RETURN count(c)"
+  },
+  {
+    "id": "T29",
+    "question": "Combien de nœuds Software de produit openssl y a-t-il ?",
+    "reference_cypher": "MATCH (s:Software {product:'openssl'}) RETURN count(s)"
+  },
+  {
+    "id": "T30",
+    "question": "Quels sont les noms d'hôte (seulement hostname) des actifs de production exposés à Internet qui exécutent php ?",
+    "reference_cypher": "MATCH (a:Asset {environment:'prod', exposure:'internet'})-[:RUNS]->(:Software {product:'php'}) RETURN DISTINCT a.hostname"
+  }
+]

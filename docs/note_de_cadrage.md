@@ -1,4 +1,4 @@
-# Note de cadrage · [Code] · [Titre du sujet]
+# Note de cadrage · CDC 16 · Prioriser les CVE d'un parc de 50 actifs
 
 Équipe : I6 B12 MALKI KHADIJA BELGHITI WAFAE · Encadrement : Pr. Lalla Amina Charaf · Livrable de la séance 2 (jalon 1) · 2 pages maximum
 
@@ -8,7 +8,6 @@ Le système collecte les vulnérabilités publiques (NVD, EPSS, MITRE ATT&CK), l
 ## 2. Périmètre
 • Inclus : inventaire fictif (60 actifs, logiciels, versions, criticité), graphe Neo4j, agents de corrélation et de rédaction, bulletin de priorités, évaluation contre le tri CVSS.
 • Hors périmètre : scan actif d'un réseau, application automatique des correctifs, inventaire réel d'une organisation.
-• Secteur choisi (C1, C2) : cybersécurité, gestion des vulnérabilités d'un parc informatique fictif. C1 et C2 ne sont pas définis dans le cahier des charges ???
 ## 3. Architecture
 Les trois sources publiques passent par une copie locale avant d’entrer dans le graphe. KEV ne rejoint que l’évaluation, ce qui garde la vérité terrain hors du score.
 Flux : sources publiques, copie locale, correspondance logiciel/CPE, graphe (Asset)-[:RUNS]->(Software)<-[:AFFECTS]-(CVE)-[:MAPPED_TO]->(Technique), agent de corrélation, score F6, agent de rédaction, bulletin. Pile : Python, Neo4j 5.26 Community (Docker, versions figées), Ollama (modèle local), LangGraph optionnel.
@@ -36,11 +35,17 @@ Score F6 (proposition à valider) : 100 × (0,30 × CVSS/10 + 0,45 × EPSS en é
 | [ khadija malki] | Responsable rapport |
 
 ## 6. Planning jusqu'au jalon 2
-[Tâches principales des sprints 2 et 3.]
 |Période|Tâches principales|Résultat attendu|
 |---|---|---|
 |22-28 nov (sprint 0)|Cadrage, modèle du graphe, inventaire fictif, dépôt Git, collecte NVD, KEV et ATT&CK en copie locale|Note de cadrage validée (jalon 1)|
 |30 nov-5 déc (séance 3)|Correspondance CPE, EPSS, import Neo4j, score F6 v1, première requête Cypher, bulletin squelette avec sources|Squelette de bout en bout démontré|
 |7-12 déc (séance 4)|Ollama, agent de corrélation, agent de rédaction, scénario de démonstration|MVP en direct : graphe alimenté et première liste de priorités (jalon 2)|
 ## 7. Risques
-[Risque → parade prévue.]
+| Risque | Parade prévue |
+|---|---|
+| Limites de débit de l'API NVD | Télécharger une fois, copie locale, clé API gratuite |
+| Correspondance logiciel/CPE difficile | Logiciels courants, correspondance documentée |
+| Cypher généré incorrect | Réessai avec le message d'erreur, lecture seule, jeu de test séparé |
+| Hallucination dans le bulletin | Chiffres et sources issus du graphe, contrôle des nombres (A3) |
+| LLM local lent | Modèle plus petit ou API gratuite |
+| Membre absent (binôme) | Tâches visibles dans les Issues, relecture croisée |

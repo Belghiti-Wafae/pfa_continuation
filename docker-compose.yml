@@ -19,6 +19,10 @@ services:
     env_file: .env
     environment:
       NEO4J_URI: bolt://neo4j:7687
+      # Ollama tourne sur la machine hôte (Docker Desktop) : l'URL du .env (localhost) n'est pas valable dans le conteneur
+      OLLAMA_URL: ${OLLAMA_URL_DOCKER:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/app/data
       - ./output:/app/output

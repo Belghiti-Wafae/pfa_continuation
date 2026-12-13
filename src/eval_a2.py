@@ -48,7 +48,8 @@ if __name__ == "__main__":
     from src.correlation import SYSTEM, answer
     from src.graph import read
 
-    with open("eval/questions.json", "rb") as f:
+    QPATH = os.getenv("A2_QUESTIONS", "eval/questions.json")
+    with open(QPATH, "rb") as f:
         question_data = f.read()
     qs = validate_questions(json.loads(question_data.decode("utf-8")))
 
@@ -83,10 +84,10 @@ if __name__ == "__main__":
     }
     print(metrics)
     log_run("A2", {
-        "test_set": "eval/questions.json",
+        "test_set": QPATH,
         "n_questions": len(qs),
         "seed": int(os.getenv("SEED", "42")),
         "questions_sha256": hashlib.sha256(question_data).hexdigest(),
         "prompt_sha256": hashlib.sha256(SYSTEM.encode("utf-8")).hexdigest(),
-        "run_type": "itératif sur jeu pilote",
+        "run_type": os.getenv("A2_RUN_TYPE", "itératif sur jeu pilote"),
     }, metrics)

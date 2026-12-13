@@ -21,6 +21,10 @@
 |2026-12-06|Clarification des questions Q02, Q06 et Q29 : noms d’hôtes uniquement|Aligner explicitement le format demandé sur les colonnes des requêtes de référence|
 |2026-12-06|Clarification des questions Q12 et Q18 : identifiant CVE et toutes ses métadonnées|Aligner les énoncés et références sur le format détaillé choisi pour les CVE|
 |2026-12-06|Implémentation A3 : échantillonnage reproductible, pré-contrôles et feuille de revue humaine|Séparer la cohérence automatique des citations/faits avec le graphe de la confirmation humaine du contenu des sources|
+|2026-12-13|Jeu A2 final prévu : eval/questions_test.json (30 questions neuves, jamais soumises à l'agent)|eval/questions.json a servi à régler le prompt : la mesure finale doit porter sur un jeu indépendant|
+|2026-12-13|A3 : contrôle des nombres de l'analyse rédigée par LLM (séparée de la justification factuelle)|Éviter qu'un texte généré introduise des valeurs absentes des faits ; l'analyse n'est pas une source|
+|2026-12-13|A4 : démonstration par CVE fictive (supprimée après usage) et par ingestion d'un identifiant NVD|Démontrer l'ajout d'une CVE sans polluer les mesures|
+|2026-12-13|A1 : analyse de sensibilité des poids de F6 (eval_sensitivity)|Rapporter l'effet des poids sans les ajuster sur KEV|
 
 ## Procédure A3
 

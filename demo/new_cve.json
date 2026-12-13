@@ -1,0 +1,12 @@
+{
+  "id": "CVE-2026-99999",
+  "product": "nginx",
+  "cvss": 9.8,
+  "severity": "CRITICAL",
+  "epss": 0.92,
+  "epss_percentile": 0.997,
+  "published": "2026-12-20",
+  "cwe": "CWE-94",
+  "description": "FICTIVE (démonstration A4) : remote code execution in a web server module allows an unauthenticated attacker to execute arbitrary code.",
+  "url": "https://example.invalid/fictive/CVE-2026-99999"
+}
