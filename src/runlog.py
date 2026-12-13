@@ -22,7 +22,10 @@ def log_run(kind, params, metrics):
     os.makedirs("eval", exist_ok=True)
     now = datetime.now(timezone.utc)
     commit = _git("rev-parse", "HEAD")
-    dirty = bool(_git("status", "--porcelain"))
+    # les fichiers produits par les runs eux-mêmes ne comptent pas comme « arbre non propre »
+    dirty = bool(_git("status", "--porcelain", "--", ".", ":(exclude)eval/runs_log.csv", ":(exclude)runs",
+                      ":(exclude)output", ":(exclude)eval/a3_*", ":(exclude)docs/resultats.md",
+                      ":(exclude)docs/analyse_erreurs_A2.md"))
     provider = os.getenv("LLM_PROVIDER", "ollama")
     model = os.getenv("LLM_MODEL") or "(non configuré)"
     seed = int(os.getenv("SEED", "42"))
