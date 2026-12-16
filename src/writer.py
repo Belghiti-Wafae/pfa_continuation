@@ -12,7 +12,7 @@ from src.graph import read
 from src.scoring import PAIRS, aggregate, ranked
 
 INFO = """MATCH (c:CVE) WHERE c.id IN $ids OPTIONAL MATCH (c)-[:MAPPED_TO]->(t:Technique)
-RETURN c.id AS id, c.cvss AS cvss, c.severity AS sev, c.epss AS epss, c.epss_percentile AS pct,
+RETURN c.id AS id, c.cvss AS cvss, c.severity AS sev, c.epss AS epss, c.epss_percentile AS pct,c.fictive AS fictive,
        collect(DISTINCT {id:t.id, name:t.name, url:t.url}) AS techs"""
 
 SYS_ANALYSE = ("Tu es analyste SecOps. Rédige 2 phrases en français sur le risque de cette vulnérabilité pour ce parc. "
@@ -28,7 +28,7 @@ def facts(top=20):
         c = info[d["cve"]]
         out.append(dict(rank=i, cve=d["cve"], score=d["score"], cvss=c["cvss"], severity=c["sev"],
                         epss=c["epss"], pct=c["pct"], n_assets=len(d["assets"]), assets=d["assets"][:5],
-                        techs=[t for t in c["techs"] if t["id"]]))
+                        techs=[t for t in c["techs"] if t["id"]], fictive=c["fictive"]))
     return out
 
 
@@ -55,15 +55,28 @@ def render_bulletin(top=20, items=None, with_analysis=False):
          "> Parc fictif. Aucune action automatique : toute remédiation passe par validation humaine (N6).", ""]
     for f in fs:
         f["justification"] = justification(f)
-        links = [f"[NVD](https://nvd.nist.gov/vuln/detail/{f['cve']})",
-                 f"[EPSS](https://api.first.org/data/v1/epss?cve={f['cve']})"] + \
-                [f"[ATT&CK {t['id']}]({t['url']})" for t in f["techs"]]
+        if f.get("fictive") is True:
+           links = ["[Données de démonstration](../demo/new_cve.json)"]
+        else:
+            links = [
+                f"[NVD](https://nvd.nist.gov/vuln/detail/{f['cve']})",
+                f"[EPSS](https://api.first.org/data/v1/epss?cve={f['cve']})"
+                 ]
+
+        links += [
+             f"[ATT&CK {t['id']}]({t['url']})"
+             for t in f["techs"]
+        ]
+
         L += [f"## {f['rank']}. {f['cve']} - {f['score']}/100", f"- CVSS {f['cvss']} | EPSS {f['epss']*100:.1f} %",
               "- Actifs : " + ", ".join(a["hostname"] for a in f["assets"])]
+
         if f["techs"]:
             L.append("- Techniques ATT&CK (association heuristique, non prouvée par la source) : "
                      + ", ".join(f"{t['id']} {t['name']}" for t in f["techs"]))
         L.append(f"**Justification.** {f['justification']}")
+        if f.get("fictive") is True:
+            L.append("**Statut : CVE FICTIVE — scénario de démonstration, non réelle et non vérifiable dans NVD/EPSS.**")
         if with_analysis:
             f["analysis"] = analysis(f)
             if f["analysis"]:
