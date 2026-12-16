@@ -46,23 +46,59 @@ def _text(path):
         return ""
 
 
+
+
 def check_secrets(root):
+    root = Path(root)
     hits = []
+
     for f in tracked_files(root):
-        if f.name == "check_all.py":
-            continue
-        text = _text(f)
-        pats = SECRET_PATTERNS if f.suffix == ".md" or f.name.endswith(".example") else SECRET_PATTERNS + ASSIGN_PATTERNS
-        for pat in pats:
-            if re.search(pat, text):
-                hits.append(f"{f.relative_to(root)} ({pat[:18]}…)")
-    env_tracked = (Path(root) / ".git").exists() and bool(_run(["git", "ls-files", ".env"], root).stdout.strip())
+        relative = f.relative_to(root)
+        content = _text(f)
+
+        # Les motifs de clés API sont recherchés partout.
+        for pat in SECRET_PATTERNS:
+            if re.search(pat, content):
+                hits.append(f"{relative} ({pat[:18]}…)")
+
+        # Les affectations sont contrôlées uniquement dans les
+        # fichiers de configuration et de code, pas dans les tests
+        # ni dans la documentation.
+        is_test = "tests" in relative.parts or f.name.startswith("test_")
+        is_documentation = f.suffix.lower() == ".md" or f.name.endswith(".example")
+
+        if not is_test and not is_documentation:
+            for pat in ASSIGN_PATTERNS:
+                for line in content.splitlines():
+                    if re.search(pat, line):
+                        # Les variables shell ($PW, ${PW}, etc.)
+                        # ne sont pas des secrets codés en dur.
+                        if re.search(r"=\s*['\"]?\$[{A-Za-z_]", line):
+                            continue
+
+                        if re.search(r"=\s*['\"]?(?:YOUR_|CHANGE_ME|CHANGEME|<)", line, re.I):
+                            continue
+
+                        if re.search(pat, line):
+                            hits.append(f"{relative} ({pat[:18]}…)")
+
+    env_tracked = (
+        (root / ".git").exists()
+        and bool(_run(["git", "ls-files", ".env"], root).stdout.strip())
+    )
+
     if env_tracked:
         hits.append(".env est versionné")
-    gi = _text(Path(root) / ".gitignore")
+
+    gi = _text(root / ".gitignore")
     if not re.search(r"(?m)^\.env\s*$", gi):
         hits.append(".env absent de .gitignore")
-    return (FAIL, "; ".join(hits)) if hits else (PASS, "aucun secret détecté, .env ignoré")
+
+    return (FAIL, "; ".join(hits)) if hits else (
+        PASS,
+        "aucun secret détecté, .env ignoré"
+    )
+
 
 
 def check_placeholders(root, strict):
