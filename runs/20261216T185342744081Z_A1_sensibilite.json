@@ -1,0 +1,74 @@
+{
+  "timestamp_utc": "2026-12-16T18:53:42+00:00",
+  "kind": "A1_sensibilite",
+  "git_commit": "1118ae7e729b1884bf77161b73052a9a804a2d6f",
+  "git_dirty": false,
+  "model": "groq:openai/gpt-oss-120b",
+  "seed": 42,
+  "temperature": 0.0,
+  "python": "3.11.11",
+  "params": {
+    "test_set": "CVE du parc; positives CISA KEV",
+    "variants": [
+      "base 0.30/0.45/0.25",
+      "EPSS +0.10",
+      "criticité -0.10",
+      "criticité +0.10",
+      "sans criticité"
+    ],
+    "n_trials": 200,
+    "seed": 42
+  },
+  "metrics": {
+    "base 0.30/0.45/0.25": {
+      "weights": {
+        "cvss": 0.3,
+        "epss": 0.45,
+        "crit": 0.25
+      },
+      "auc": 0.9755921052631579,
+      "precision@20": 0.45,
+      "median_rank": 25
+    },
+    "EPSS +0.10": {
+      "weights": {
+        "cvss": 0.2,
+        "epss": 0.55,
+        "crit": 0.25
+      },
+      "auc": 0.975250626566416,
+      "precision@20": 0.45,
+      "median_rank": 26
+    },
+    "criticité -0.10": {
+      "weights": {
+        "cvss": 0.3,
+        "epss": 0.55,
+        "crit": 0.15
+      },
+      "auc": 0.9794799498746867,
+      "precision@20": 0.5,
+      "median_rank": 20
+    },
+    "criticité +0.10": {
+      "weights": {
+        "cvss": 0.3,
+        "epss": 0.35,
+        "crit": 0.35
+      },
+      "auc": 0.9586980472013367,
+      "precision@20": 0.35,
+      "median_rank": 28
+    },
+    "sans criticité": {
+      "weights": {
+        "cvss": 0.4,
+        "epss": 0.6,
+        "crit": 0.0
+      },
+      "auc": 0.982327694235589,
+      "precision@20": 0.45,
+      "median_rank": 21
+    }
+  }
+}
