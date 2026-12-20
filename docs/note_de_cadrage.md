@@ -1,6 +1,8 @@
-# Note de cadrage · CDC 16 · Prioriser les CVE d'un parc de 50 actifs
+# Note de cadrage · CDC 16 · Prioriser les CVE d'un parc initialement prévu de 50 actifs
 
 Équipe : I6 B12 MALKI KHADIJA BELGHITI WAFAE · Encadrement : Pr. Lalla Amina Charaf · Livrable de la séance 2 (jalon 1) · 2 pages maximum
+
+Le périmètre réalisé a évolué : l'inventaire utilisé dans l'implémentation comprend 60 actifs, au lieu des 50 prévus initialement.
 
 ## 1. Objectif
 Le système collecte les vulnérabilités publiques (NVD, EPSS, MITRE ATT&CK), les relie à un parc fictif de 60 actifs dans un graphe Neo4j, puis produit un bulletin de priorités où chaque recommandation cite ses sources. On mesure si le score de priorité place les CVE réellement exploitées (CISA KEV) plus haut que le tri par CVSS seul. Les mesures sont la précision@k, le rang des CVE KEV et l'AUC, complétées par le taux de requêtes Cypher correctes (30 questions) et le taux de sources vérifiées (30 recommandations).

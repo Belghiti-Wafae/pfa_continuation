@@ -1,4 +1,4 @@
-# Prioriser les CVE d'un parc de 50 actifs : graphe Neo4j et agents NVD, EPSS et ATT&CK, comparés au tri par CVSS
+# Prioriser les CVE d'un parc de 60 actifs : graphe Neo4j et agents NVD, EPSS et ATT&CK, comparés au tri par CVSS
 
 Projet encadré S9 · EMSI · Filière IA & Data · 2026/2027 · Encadrante : Pr. Lalla Amina Charaf
 Binôme I6-B12 : Wafae Belghiti, Khadija Malki
@@ -40,17 +40,15 @@ Chaîne : collecte (copie locale), préparation (correspondance logiciel/CPE, EP
 Frontières de confiance : les données externes (NVD, EPSS, KEV, ATT&CK) sont considérées non fiables, téléchargées une fois et jamais exécutées ; le LLM ne produit que du texte et du Cypher ; le Cypher généré passe par un filtre de mots interdits puis s'exécute dans une transaction en lecture seule ; les secrets restent dans `.env`, exclu du dépôt (N2).
 
 Reproductibilité (N1) : `docker compose up --build` (Neo4j en version figée), graine 42, versions Python figées, copie locale des données. Coût nul (N4) : modèle local via Ollama (`qwen2.5-coder:7b`, température 0).
+### A4 — Démonstration de l'intégration d'une nouvelle CVE
 
-## 4. Inventaire fictif et correspondance logiciel/CPE
+Le module `src/demo_new_cve.py` permet de simuler l'arrivée d'une nouvelle vulnérabilité dans le parc. Pour cette démonstration, une CVE fictive (`CVE-2026-99999`) est ajoutée temporairement au graphe Neo4j. Elle est associée aux logiciels correspondant au produit ciblé et à la technique ATT&CK T1190.
 
-L'inventaire est généré par `src/inventory.py` avec une graine fixe : 60 actifs, 202 lignes actif-logiciel, 14 produits courants (serveurs web, bases de données, CI, supervision, CMS), choisis pour leur correspondance CPE simple, comme le recommandait le cahier des charges. Chaque actif a un rôle, un environnement, une exposition et une criticité de 1 à 5. Aucune donnée réelle.
+Le système recalcule ensuite les priorités et génère deux bulletins : un état initial (`bulletin_avant.md`) et un état après insertion (`bulletin_apres.md`). Dans le scénario réalisé, la CVE fictive apparaît en troisième position, avec un score de 98,59/100. Le bulletin indique explicitement son caractère fictif et renvoie vers le fichier de démonstration plutôt que vers une source NVD ou EPSS.
 
-La correspondance relie une version précise de logiciel aux plages de versions de NVD (`versionStartIncluding`, `versionEndExcluding`, etc.). Un comparateur de versions tolérant gère les suffixes en lettres (par exemple `1.1.1k`). Résultat : 4 571 CVE collectées, dont 1 027 touchent réellement une version présente dans le parc.
+Par défaut, le module supprime la CVE fictive et ses relations à la fin de l'exécution, afin de préserver les données du graphe utilisées par les autres évaluations. L'option `--keep` permet de conserver cette entrée pour des tests spécifiques.
 
-Limites : seules les entrées `vulnerable: true` sont lues ; la logique AND (système plus application) est ignorée ; les pré-versions (beta, rc) ne sont pas gérées.
-
-Lien CVE vers ATT&CK : ATT&CK ne publie pas de correspondance officielle. Nous utilisons une heuristique à base de mots-clés de la description et de CWE (par exemple « remote code execution » vers T1190). Elle produit 680 liens vers 7 techniques seulement. C'est une association heuristique, jamais comptée comme source confirmée.
-
+Cette démonstration vérifie le fonctionnement de la chaîne d'intégration et de priorisation sur un nouvel enregistrement. Elle ne constitue pas une validation d'une vulnérabilité réelle, ni une preuve de l'applicabilité d'une CVE à un environnement réel.
 ## 5. Les agents
 
 **Agent de collecte** (`src/ingest_cve.py`) : va chercher une CVE par identifiant dans NVD, vérifie si elle touche un logiciel du parc (même comparateur de versions), récupère son EPSS, l'associe à ATT&CK et la charge dans le graphe. Il refuse une CVE introuvable ou sans effet sur le parc.
@@ -62,12 +60,42 @@ Lien CVE vers ATT&CK : ATT&CK ne publie pas de correspondance officielle. Nous u
 **Orchestration** (`src/agents_graph.py`, LangGraph) : collecte, corrélation, rédaction, vérification.
 
 ## 6. Score de priorité F6
+Le score de priorité d'une CVE pour un actif est calculé comme suit :
 
-score(CVE, actif) = 100 x (0,30 x CVSS/10 + 0,45 x EPSS_log + 0,25 x criticité/5) x facteur d'exposition
+\[
+Score(CVE, actif) =
+100 \times
+(0,30 \times CVSS/10
++ 0,45 \times EPSS_{log}
++ 0,25 \times criticité/5)
+\times facteur\_exposition
+\]
 
-avec EPSS_log = min(1, log10(1 + 99 x EPSS) / 2) (EPSS est très asymétrique : l'échelle logarithmique évite d'écraser ce terme) et un facteur d'exposition de 1,0 pour un actif exposé à Internet, 0,85 sinon. Le score d'une CVE est le maximum sur ses actifs concernés.
+avec :
 
-Les poids sont des choix documentés, pas des paramètres ajustés sur KEV. Une analyse de sensibilité (`src/eval_sensitivity.py`) rapporte l'effet de variantes : [À REMPLIR : tableau de sensibilité de `docs/resultats.md`].
+- \(EPSS_{log} = \min(1, \log_{10}(1 + 99 \times EPSS)/2)\) ;
+- le facteur d'exposition vaut 1,0 pour un actif exposé à Internet et 0,85 sinon ;
+- la criticité est normalisée sur une échelle de 1 à 5 ;
+- le score d'une CVE est le maximum de ses scores sur les actifs concernés.
+
+Les poids sont des choix documentés et non des paramètres optimisés
+sur le catalogue KEV.
+| Variante | Poids CVSS | Poids EPSS | Poids criticité | AUC | Précision@20 | Rang médian KEV |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 0,30 | 0,45 | 0,25 | 0,9756 | 45 % | 25 |
+| EPSS + 0,10 | 0,20 | 0,55 | 0,25 | 0,9753 | 45 % | 26 |
+| Criticité - 0,10 | 0,30 | 0,55 | 0,15 | 0,9795 | 50 % | 20 |
+| Criticité + 0,10 | 0,30 | 0,35 | 0,35 | 0,9587 | 35 % | 28 |
+| Sans criticité | 0,40 | 0,60 | 0,00 | 0,9823 | 45 % | 21 |
+
+La sensibilité montre que les résultats dépendent des poids choisis.
+Une augmentation du poids de la criticité dégrade les métriques
+sur cette vérité terrain, tandis que sa réduction améliore légèrement
+l'AUC et la précision@20. La variante sans criticité obtient
+la meilleure AUC, mais pas la meilleure précision@20.
+
+Ces résultats sont descriptifs. Les poids initiaux sont conservés
+afin d'éviter une optimisation a posteriori sur le jeu KEV.
 
 ## 7. Évaluation
 
@@ -75,17 +103,94 @@ Les poids sont des choix documentés, pas des paramètres ajustés sur KEV. Une 
 Fixé avant le développement (`eval/protocole.md`) : vérité terrain KEV, baseline CVSS seul, métriques (précision@10/20/50, rang moyen et médian des CVE KEV, AUC), égalités départagées au hasard avec graine fixée et moyennées sur 200 tirages. Chaque exécution est consignée dans `eval/runs_log.csv` (date, commit, modèle, paramètres).
 
 ### 7.2 A1 : comparaison au tri CVSS
-Jeu : 1 027 CVE du parc, 19 présentes dans KEV. [À REMPLIR : tableau A1 final de `docs/resultats.md`, commit et date.]
+Le run final a été réalisé le 16 décembre 2026 sur le commit `74fc414`,
+avec 1 027 CVE, dont 19 présentes dans le catalogue CISA KEV.
+Les égalités de scores ont été départagées sur 200 tirages avec la
+graine 42.
 
-Premier run (6 décembre) : AUC 0,931 pour le CVSS, 0,976 pour F6, 0,995 pour EPSS seul ; précision@20 de 0,22, 0,45 et 0,75. F6 dépasse le CVSS (critère du protocole atteint) mais EPSS seul fait mieux. Explication : KEV mesure l'exploitation mondiale, donc la criticité de nos actifs ne peut pas l'améliorer, et EPSS est lui-même construit sur des données d'exploitation observées. Les poids n'ont pas été modifiés pour battre EPSS : ce serait circulaire.
+| Méthode | AUC | Précision@10 | Précision@20 | Précision@50 | Rang médian KEV |
+|---|---:|---:|---:|---:|---:|
+| CVSS seul | 0,9309 | 24,7 % | 22,0 % | 20,0 % | 45,3 |
+| EPSS seul | 0,9949 | 90,0 % | 75,0 % | 36,0 % | 11 |
+| F6 | 0,9756 | 50,0 % | 45,0 % | 30,0 % | 25 |
 
-### 7.3 A2 : requêtes Cypher
-Historique des runs sur le jeu pilote (`eval/questions.json`) : de 46,7 % d'exactitude (modèle 3B) à 80 % (24/30, modèle 7B), après clarification de quelques énoncés. Ce jeu a servi à régler le prompt : ce n'est pas une mesure indépendante. Mesure finale sur 30 questions neuves (`eval/questions_test.json`), prompt gelé : [À REMPLIR : exactitude A2 finale]. Seuil fixé avant le run : [À REMPLIR : seuil et date de l'historique du protocole].
+Le critère de succès défini pour F6 est satisfait : F6 dépasse
+la baseline CVSS sur l'AUC et la précision@20. Cependant, EPSS seul
+obtient les meilleurs résultats sur ces métriques. F6 apporte donc
+une amélioration par rapport au classement CVSS seul, mais les résultats
+ne permettent pas de conclure à sa supériorité sur EPSS.
 
-Analyse d'erreurs : [À REMPLIR : synthèse de `docs/analyse_erreurs_A2.md`, catégories et exemples]. Observations déjà établies : plusieurs échecs viennent d'énoncés ambigus (égalités non départagées, « score » ambigu) ; un échec est une vraie erreur du modèle (liste renvoyée au lieu d'un comptage).
+Cette comparaison doit être interprétée avec prudence : les 19 CVE KEV
+constituent un échantillon positif limité et KEV mesure l'exploitation
+connue à l'échelle mondiale, non le risque réel propre à notre parc.
 
-### 7.4 A3 : sources du bulletin
-Échantillon de 30 recommandations tirées avec la graine 42 parmi les 50 premières. Pré-contrôle automatique (liens bien formés, valeurs identiques au graphe, justification et nombres cohérents) : [À REMPLIR : résultat]. Ce contrôle ne prouve pas que les pages externes soutiennent les affirmations. Relecture humaine par les deux membres : [À REMPLIR : confirmées, incorrectes, non vérifiables, taux]. Une pré-revue par IA a aussi été faite : ses suggestions ne comptent pas comme résultat. Le taux pour les liens ATT&CK est rapporté à part, car l'association est heuristique.
+
+### 7.3 A2 : génération des requêtes Cypher
+
+La phase de développement a commencé le 6 décembre 2026 avec
+le jeu pilote `eval/questions.json`, composé de 30 questions.
+Les premiers essais avec Qwen 2.5 Coder 3B ont obtenu une exactitude
+de 43,3 %. Le passage à Qwen 2.5 Coder 7B a progressivement amélioré
+le résultat jusqu'à 80 %.
+
+Ces essais étaient itératifs : le prompt et certaines formulations
+ont été ajustés entre les exécutions. Ils servent à documenter
+la progression du système, mais ne constituent pas une mesure
+indépendante.
+
+La mesure finale a été réalisée le 16 décembre 2026 avec
+`openai/gpt-oss-120b`, via Groq, sur un jeu neuf de 30 questions
+(`eval/questions_test.json`). Le run final atteint 100 % d'exécution
+et 100 % d'exactitude, soit 30 réponses conformes aux références.
+Une question a nécessité deux tentatives ; les 29 autres ont été
+résolues en une tentative.
+
+L'empreinte SHA-256 du jeu de questions et celle du prompt sont
+enregistrées dans le fichier de résultats afin de permettre
+la vérification de l'intégrité des données évaluées.
+
+Un premier run sur ce jeu neuf avait obtenu 93,3 % d'exactitude.
+Le résultat final de 100 % correspond au run identifié
+`final_jeu_neuf`. Il faut distinguer ces deux exécutions dans
+l'historique.
+
+Le protocole ne définissant pas de seuil numérique avant la mesure,
+nous présentons ces résultats comme des observations expérimentales
+et non comme la validation d'un seuil préétabli. L'exactitude obtenue
+reste limitée au jeu de 30 questions et au modèle évalué.
+
+### 7.4 A3 : vérification des sources du bulletin
+
+L'évaluation A3 porte sur un échantillon de 30 recommandations
+sélectionnées parmi les 50 premières du bulletin, avec la graine 42.
+
+Le pré-contrôle automatique du 16 décembre 2026 a déclaré conformes
+les 30 recommandations. Il vérifie la cohérence entre les valeurs
+du bulletin et celles du graphe : identifiant CVE, score, CVSS,
+EPSS, actifs concernés, justification, nombres et liens.
+
+Toutefois, ce contrôle vérifie principalement la cohérence technique
+des informations avec les données internes. Il ne garantit pas que
+les pages externes citées confirment réellement l'applicabilité
+de la vulnérabilité ou toutes les affirmations du texte.
+
+La revue humaine de cet échantillon, finalisée le 20 décembre 2026,
+a donné les résultats suivants :
+
+| Statut | Nombre | Part |
+|---|---:|---:|
+| Confirmées | 22 | 73,3 % |
+| Incorrectes | 4 | 13,3 % |
+| Non vérifiables | 4 | 13,3 % |
+| Total | 30 | 100 % |
+
+Le taux de sources confirmées est donc de 73,3 % (22/30).
+Ce taux décrit uniquement l'échantillon examiné. Il ne doit pas
+être interprété comme une précision générale du système.
+
+Les associations CVE vers ATT&CK restent heuristiques et doivent
+être distinguées des correspondances confirmées par une source
+officielle.
 
 ### 7.5 A4 : nouvelle CVE
 Une CVE fictive (`demo/new_cve.json`, supprimée après usage) ou une CVE réelle ingérée par identifiant apparaît dans le bulletin avec sa justification : [À REMPLIR : capture avant/après].
@@ -96,7 +201,7 @@ Une CVE fictive (`demo/new_cve.json`, supprimée après usage) ou une CVE réell
 - **N3** : données publiques ou fictives uniquement.
 - **N6** : aucune remédiation automatique ; le Cypher généré est filtré et exécuté en lecture seule ; l'analyse du LLM est signalée à relire.
 - **Risques d'un système de priorisation automatique** : un classement trop confiant peut faire négliger une CVE hors du haut de liste ; un LLM peut produire une requête ou un texte faux. Parades : sources citées, contrôle des chiffres, validation humaine, limites affichées dans chaque bulletin.
-- **Modèle** : le même modèle est utilisé pour toutes les mesures finales.
+- **Modèles** : Qwen 2.5 Coder 3B et 7B ont servi aux essais itératifs sur le jeu pilote A2. La mesure finale A2 a utilisé `openai/gpt-oss-120b` via Groq. Les résultats sont donc propres aux modèles et configurations indiqués dans chaque exécution.
 
 ## 9. Limites
 
@@ -110,7 +215,7 @@ Une CVE fictive (`demo/new_cve.json`, supprimée après usage) ou une CVE réell
 
 ## 10. Conclusion et perspectives
 
-Le système produit un bulletin de priorités sourcé à partir de données publiques et d'un parc fictif, et le score F6 améliore nettement le tri par CVSS sur la vérité terrain KEV, sans atteindre EPSS seul. [À REMPLIR : conclusion avec les chiffres finaux.] Perspectives : mapping CVE vers ATT&CK par un classifieur NLP évalué sur un échantillon annoté ; prise en compte de la logique AND des CPE ; un parc plus grand et un second jeu de vérité terrain plus proche du risque local ; poids appris plutôt que fixés, avec validation séparée.
+Le système produit un bulletin de priorités sourcé à partir de données publiques et d'un parc fictif de 60 actifs. Sur les 1 027 CVE évaluées, dont 19 présentes dans KEV, F6 obtient une AUC de 0,9756 et une précision@20 de 45 %, contre respectivement 0,9309 et 22 % pour CVSS seul. F6 satisfait ainsi le critère de comparaison défini avec la baseline CVSS, mais reste inférieur à EPSS seul, qui obtient une AUC de 0,9949 et une précision@20 de 75 %. L'évaluation A2 atteint 100 % d'exactitude sur 30 questions neuves, tandis que la revue humaine A3 confirme 22 sources sur 30 (73,3 %). Ces résultats restent limités par la taille des échantillons, le caractère fictif du parc et les limites de la vérité terrain KEV. Perspectives : mapping CVE vers ATT&CK par un classifieur NLP évalué sur un échantillon annoté ; prise en compte de la logique AND des CPE ; un parc plus grand et un second jeu de vérité terrain plus proche du risque local ; poids appris plutôt que fixés, avec validation séparée.
 
 ## Annexes
 - A. Questions Cypher (`eval/questions.json`, `eval/questions_test.json`).

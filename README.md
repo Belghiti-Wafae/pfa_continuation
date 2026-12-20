@@ -1,4 +1,4 @@
-# CDC 16 · Prioriser les CVE d'un parc de 50 actifs : graphe Neo4j et agents
+# CDC 16 · Prioriser les CVE d'un parc initialement prévu de 50 actifs : graphe Neo4j et agents
 
 Projet encadré S9 · EMSI · 2026/2027 · Binôme I6-B12
 Encadrement : Pr. Lalla Amina Charaf
@@ -83,8 +83,8 @@ A1 : 1 027 CVE du parc, dont 19 dans KEV (copies de données du 4 décembre 2026
 | EPSS seul | AUC / précision@20 | 0,995 / 0,750 | idem |
 | Notre système : score F6 | AUC / précision@20 | 0,976 / 0,450 | idem |
 | Agent de corrélation (A2) | Exactitude Cypher | 80 % (24/30), **pilote** | `eval/questions.json` (réglage) |
-| Agent de corrélation (A2) | Exactitude Cypher | **[à remplir]** | `eval/questions_test.json` (jeu neuf) |
-| Sources du bulletin (A3) | Taux confirmé par relecture humaine | **[à remplir]** | 30 recommandations |
+| Agent de corrélation (A2) | Exactitude Cypher | **100 % (30/30)** | `eval/questions_test.json` (jeu neuf) |
+| Sources du bulletin (A3) | Taux confirmé par relecture humaine | **73,3 % (22/30)** | 30 recommandations |
 
 F6 dépasse le CVSS seul (critère du protocole atteint), mais EPSS seul fait mieux sur KEV. Les 80 % d'A2 viennent du jeu qui a servi à régler le prompt : ce n'est pas une mesure indépendante.
 
@@ -97,4 +97,4 @@ F6 dépasse le CVSS seul (critère du protocole atteint), mais EPSS seul fait mi
 - **Validité de la mesure** : KEV mesure l'exploitation mondiale, pas le risque de ce parc ; EPSS peut être corrélé à KEV ; le parc est fictif ; seulement 19 CVE KEV.
 - **Heuristiques** : le lien CVE vers ATT&CK repose sur des mots-clés et des CWE (7 techniques) ; la correspondance CPE ignore la logique AND et les pré-versions.
 - **Analyse rédigée par LLM** : séparée de la justification factuelle, ses chiffres sont contrôlés (A3) mais elle reste à relire.
-- **Modèle** : le même modèle est utilisé pour toutes les mesures finales.
+- **Modèles** : Qwen 2.5 Coder 3B/7B pour les essais pilotes A2 ; `openai/gpt-oss-120b` via Groq pour la mesure finale A2.
